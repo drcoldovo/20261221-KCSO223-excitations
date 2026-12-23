@@ -49,9 +49,9 @@ ax = plt.axes([0.25, 0.25, 0.6, 0.6])
 
 ax.errorbar(x=df1['l'][:141], y=(df1['detector'][:141] + df2['detector'])/1.5,
             yerr=np.sqrt(df1['detector'][:141] + df2['detector'])/1.5,
-            color='k', marker='o', ms=4, capsize=3, lw=0.5, label='1.5 K', zorder=2)
+            color='#66ba46', marker='o', mfc='w', ms=4, capsize=3, lw=0.5, label='1.5 K', zorder=2)
 ax.errorbar(x=df['l'], y=df['detector']/1.5, yerr=np.sqrt(df['detector'])/1.5,
-            color='k', marker='o', mfc='w', ms=4, capsize=3, lw=0.5, label='8 K', zorder=1.5)
+            color='#1240AB', marker='o', mfc='w', ms=4, capsize=3, lw=0.5, label='8 K', zorder=1.5)
 
 ax.set_xlim(0, 6)
 # ax.set_xticks([0.2, 0.4, 0.6, 0.8, 1.0, 1.2])
@@ -62,6 +62,9 @@ ax.set_xlabel(r'$(\frac{1}{3}\frac{1}{3}l)$', fontsize=22)
 ax.set_ylabel(r'Intensity (counts/ min)', fontsize=22)
 ax.set_title(' ', fontsize=22)
 
+ax.tick_params(direction='in', right=True, top=True)
+ax.set_axisbelow(False)
+
 plt.legend(loc=1, frameon=False, fontsize=18)
-# plt.savefig(ROOT / 'local_figures/LET2_HHL_elastic_nobar.svg')
+# plt.savefig(ROOT / 'local_figures/HB1A_lcut.svg')
 plt.show()

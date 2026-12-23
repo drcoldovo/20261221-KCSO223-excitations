@@ -55,25 +55,28 @@ for i in range(len(y)):
 fig = plt.figure(figsize=(5.3, 5))
 ax = plt.axes([0.2, 0.25, 0.6, 0.6])
 
-map0 = ax.pcolor(x, y, a0-a, vmin=0, vmax=30000, cmap='jet')
-# cbar = plt.colorbar(map0, ticks=[0, 10000, 20000, 30000])
-# cbar.ax.set_yticklabels(['0', '10', '20', '30'])
-# cbar.ax.get_yaxis().labelpad = 40
-# cbar.ax.set_ylabel(r'$\frac{\textup{d} \mathit{\sigma}}'
-#                    r'{\textup{d} \Omega}$ (arb. u.)', rotation=270)
+map0 = ax.pcolor(-x, -y, a0-a, vmin=0, vmax=80000, cmap='jet')
+cbar = plt.colorbar(map0, ticks=[0, 40000, 80000])
+cbar.ax.set_yticklabels(['0', '40', '80'], fontsize=18)
+cbar.ax.get_yaxis().labelpad = 40
+cbar.ax.set_ylabel(r'$\frac{\textup{d} \mathit{\sigma}}'
+                   r'{\textup{d} \Omega}$ (arb. u.)', rotation=270, fontsize=18)
 
 ax.set_xlabel('$(hh0)$', fontsize=22)
 ax.set_ylabel('$(00l)$', fontsize=22)
-# ax.set_xlim(-1, 1)
-# # ax.set_xticks([-0.4, 0, 0.4])
-# ax.set_ylim(0, 2.0)
-# ax.set_yticks(np.array([-1.5, -1, -0.5, 0, 0.5, 1, 1.5])*np.sqrt(3)/3,
-#               ['-1.5', '-1.0', '-0.5', '0.0', '0.5', '1.0', '1.5'])
+ax.set_xlim(-1.2, 1.2)
+# ax.set_xticks([-0.4, 0, 0.4])
+ax.set_ylim(-6, 6)
+ax.set_yticks(np.array([-5, 0, 5]),
+              [ '-5.0', '0.0', '5.0', ])
 
 plt.title(r'2 K - 40 K, $E_i = 3.7$ meV, LET', fontsize=18)
 # plt.gca().set_aspect('equal', adjustable='box')
 
+ax.tick_params(direction='in', right=True, top=True)
+ax.set_axisbelow(False)
+
 # plt.legend(loc=1, frameon=False, fontsize=14)
-# plt.savefig(ROOT / 'local_figures/LET2_HHL_elastic_nobar.svg')
+# plt.savefig(ROOT / 'local_figures/LET2_HHL_elastic_bar.svg')
 plt.show()
 
